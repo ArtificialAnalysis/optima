@@ -138,7 +138,7 @@ Deleted Contract review.
 
 ### For coding agents
 
-Every command takes `--json`, and then prints one JSON object on stdout. With `--json`, the commands `launch`, `delete`, `runs delete` and `stop` never ask a question. `launch`, `delete` and `runs delete` exit 3 with the exact command to run once the person agrees, and `launch` also includes the estimate. `stop` exits 3 until you add `--yes`. `optima skill install` installs the CLI's agent skill for every coding agent on this machine, and `optima skill` prints it.
+Every command takes `--json`, and then prints one JSON object on stdout. With `--json`, the commands `launch`, `delete`, `runs delete` and `stop` never ask a question. `launch`, `delete` and `runs delete` exit 3 with the exact command to run once the person agrees, and `launch` also includes the estimate. `stop` exits 3 until you add `--yes`. `optima skill install` installs the CLI's agent skill for every coding agent on this computer, and `optima skill` prints it.
 
 ### When a command fails
 
