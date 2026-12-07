@@ -93,6 +93,7 @@ https://artificialanalysis.ai/orgs/acme/optima/benchmarks/3b9e01c2-…/results/8
 - `optima models` lists the models you can pick and their effort levels. `gemini-3-8-flash:high` runs that model at high effort.
 - A run spends your organization's credit, which you add in the web app. A launch sets the estimated total aside as a hold, and the run never spends more than the hold. If a run reaches its hold, Optima stops it and grades the answers that it has. When the run ends, Optima charges what it used and returns the rest.
 - `watch` waits until the run ends and its grading finishes, then prints the results. Ctrl-C stops the wait, not the run.
+- `optima results <benchmark>` prints the benchmark's results, as its results page in the web app shows them. `optima results <run>` prints one run's results.
 - `optima --help` lists every command.
 
 ### Build a benchmark step by step
