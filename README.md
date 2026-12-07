@@ -35,6 +35,14 @@ The script downloads the CLI for macOS on Apple silicon, or for Linux on x86-64 
 
 Artificial Analysis turns the CLI on for each organization.
 
+### Shell completions
+
+To complete commands and flags with Tab, load the script that `optima completions` prints for your shell:
+
+- bash: add `eval "$(optima completions bash)"` to `~/.bashrc`.
+- zsh: add `eval "$(optima completions zsh)"` to `~/.zshrc`, after the line that runs `compinit`.
+- fish: run `optima completions fish > ~/.config/fish/completions/optima.fish`, and run it again after each update.
+
 ### Sign in
 
 ```
@@ -85,6 +93,7 @@ https://artificialanalysis.ai/orgs/acme/optima/benchmarks/3b9e01c2-…/results/8
 - `optima models` lists the models you can pick and their effort levels. `gemini-3-8-flash:high` runs that model at high effort.
 - A run spends your organization's credit, which you add in the web app. A launch sets the estimated total aside as a hold, and the run never spends more than the hold. If a run reaches its hold, Optima stops it and grades the answers that it has. When the run ends, Optima charges what it used and returns the rest.
 - `watch` waits until the run ends and its grading finishes, then prints the results. Ctrl-C stops the wait, not the run.
+- `optima results <benchmark>` prints the benchmark's results, as its results page in the web app shows them. `optima results <run>` prints one run's results.
 - `optima --help` lists every command.
 
 ### Build a benchmark step by step
@@ -105,6 +114,7 @@ Saved 5a1c09d2 in Acme Inc · Support triage · 40 tasks · Rubric
 
 - `import` takes a file or a folder. When the draft already has tasks, add `--append` to keep them, or `--replace` to replace them.
 - You can launch only a saved benchmark, and you cannot change a saved benchmark's tasks, type or grading.
+- `optima benchmarks <benchmark>` prints a benchmark's description and all of its tasks in full.
 
 ### Change or delete a benchmark
 
@@ -125,11 +135,11 @@ Deleted Contract review.
 
 - To change a saved benchmark's tasks, copy it into a draft, import into the copy, and save the copy.
 - `optima runs delete <run>` deletes one run and its results. Neither command stops a run, so each one refuses while a run is in progress or still grading. Stop the run with `optima stop <run>`, or wait until its grading ends.
-- `optima auto-runs` prints the benchmarks that Optima runs on each new model automatically. `optima auto-runs off <benchmark>` turns off auto-runs for one benchmark, and runs that already started keep going.
+- `optima benchmarks auto-runs` prints the benchmarks that Optima runs on each new model automatically. `optima benchmarks auto-runs off <benchmark>` turns off auto-runs for one benchmark, and runs that already started keep going.
 
 ### For coding agents
 
-Every command takes `--json`, and then prints one JSON object on stdout. With `--json`, the commands `launch`, `delete` and `runs delete` never ask a question. Each one exits 3 with the exact command to run once the person agrees, and `launch` also includes the estimate.
+Every command takes `--json`, and then prints one JSON object on stdout. With `--json`, the commands `launch`, `delete`, `runs delete` and `stop` never ask a question. `launch`, `delete` and `runs delete` exit 3 with the exact command to run once the person agrees, and `launch` also includes the estimate. `stop` exits 3 until you add `--yes`. `optima skill install` installs the CLI's agent skill for every coding agent on this computer, and `optima skill` prints it.
 
 ### When a command fails
 
