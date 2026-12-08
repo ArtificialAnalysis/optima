@@ -92,6 +92,7 @@ https://artificialanalysis.ai/orgs/acme/optima/benchmarks/3b9e01c2-…/results/8
 - The file is a `.csv`, `.tsv`, `.json`, `.jsonl`, `.xlsx` or `.xlsm`. Each row needs a prompt, plus a known answer or answer criteria. Making a benchmark costs nothing.
 - `optima models` lists the models you can pick and their effort levels. `gemini-3-8-flash:high` runs that model at high effort.
 - A run spends your organization's credit, which you add in the web app. A launch sets the estimated total aside as a hold, and the run never spends more than the hold. If a run reaches its hold, Optima stops it and grades the answers that it has. When the run ends, Optima charges what it used and returns the rest.
+- `optima launch` also launches agentic benchmarks that use rubric grading. On an agentic benchmark, `--max-turns` sets the most turns that the agent may take on each task, from 1 to 250, and `--web-search` lets the agent search the web. Without them, the agent gets 100 turns and no web search. A task's price in the estimate is the same at any setting, so a higher cap or web search makes the run more likely to reach its hold. Agentic results are in the web app, so `watch` ends with the run's state and a link to them.
 - `watch` waits until the run ends and its grading finishes, then prints the results. Ctrl-C stops the wait, not the run.
 - `optima results <benchmark>` prints the benchmark's results, as its results page in the web app shows them. `optima results <run>` prints one run's results.
 - `optima --help` lists every command.
