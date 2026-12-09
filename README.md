@@ -92,8 +92,10 @@ https://artificialanalysis.ai/orgs/acme/optima/benchmarks/3b9e01c2-…/results/8
 - The file is a `.csv`, `.tsv`, `.json`, `.jsonl`, `.xlsx` or `.xlsm`. Each row needs a prompt, plus a known answer or answer criteria. Making a benchmark costs nothing.
 - `optima models` lists the models you can pick and their effort levels. `gemini-3-8-flash:high` runs that model at high effort.
 - A run spends your organization's credit, which you add in the web app. A launch sets the estimated total aside as a hold, and the run never spends more than the hold. If a run reaches its hold, Optima stops it and grades the answers that it has. When the run ends, Optima charges what it used and returns the rest.
-- `optima launch` also launches agentic benchmarks that use rubric grading. On an agentic benchmark, `--max-turns` sets the most turns that the agent may take on each task, from 1 to 250, and `--web-search` lets the agent search the web. Without them, the agent gets 100 turns and no web search. A task's price in the estimate is the same at any setting, so a higher cap or web search makes the run more likely to reach its hold. Agentic results are in the web app, so `watch` ends with the run's state and a link to them.
-- `watch` waits until the run ends and its grading finishes, then prints the results. Ctrl-C stops the wait, not the run.
+- `optima launch` launches every type of benchmark except 3D. On an agentic benchmark, `--max-turns` sets the most turns that the agent may take on each task, from 1 to 250, and `--web-search` lets the agent search the web. Without them, the agent gets 100 turns and no web search. A task's price in the estimate is the same at any setting, so a higher cap or web search makes the run more likely to reach its hold.
+- `optima results` shows Q&A results with rubric grading, and a dry run's results. For other types, `launch` and `watch` print a link to the results in the web app. A run with head-to-head grading waits for you to vote on a few pairs of answers in the web app, then AI judges grade the rest. `optima watch` ends with the link to vote.
+- On an interaction benchmark, `--max-turns` sets the most replies that the model may give in each conversation, from 1 to 100. Without it, the model gets 50.
+- `watch` waits until the run ends and its grading finishes, or until grading waits for your votes, then prints the results. Ctrl-C stops the wait, not the run.
 - `optima results <benchmark>` prints the benchmark's results, as its results page in the web app shows them. `optima results <run>` prints one run's results.
 - `optima --help` lists every command.
 
@@ -116,6 +118,7 @@ Saved 5a1c09d2 in Acme Inc · Support triage · 40 tasks · Rubric
 - `import` takes a file or a folder. When the draft already has tasks, add `--append` to keep them, or `--replace` to replace them.
 - You can launch only a saved benchmark, and you cannot change a saved benchmark's tasks, type or grading.
 - `optima benchmarks <benchmark>` prints a benchmark's description and all of its tasks in full.
+- `optima dry-run <benchmark> --model <model>` runs 1 to 4 tasks of a draft or a saved benchmark, so you can read the answers before a full launch. It runs row 1 unless you pick rows with `--row`, numbered as `optima benchmarks <benchmark>` prints them. It works on Q&A and agentic benchmarks with rubric grading, and only for the benchmark's creator. It asks before it spends credit, as `launch` does. Once it ends, `optima results <id> --responses` prints its answers. Use the full id that `dry-run` prints, because a short id doesn't find a dry run. A dry run never counts toward the benchmark's results. Artificial Analysis turns dry runs on for each organization.
 
 ### Change or delete a benchmark
 
@@ -140,7 +143,7 @@ Deleted Contract review.
 
 ### For coding agents
 
-Every command takes `--json`, and then prints one JSON object on stdout. With `--json`, the commands `launch`, `delete`, `runs delete` and `stop` never ask a question. `launch`, `delete` and `runs delete` exit 3 with the exact command to run once the person agrees, and `launch` also includes the estimate. `stop` exits 3 until you add `--yes`. `optima skill install` installs the CLI's agent skill for every coding agent on this computer, and `optima skill` prints it.
+Every command takes `--json`, and then prints one JSON object on stdout. With `--json`, the commands `launch`, `dry-run`, `delete`, `runs delete` and `stop` never ask a question. `launch`, `dry-run`, `delete` and `runs delete` exit 3 with the exact command to run once the person agrees, and `launch` and `dry-run` also include the estimate. `stop` exits 3 until you add `--yes`. `optima skill install` installs the CLI's agent skill for every coding agent on this computer, and `optima skill` prints it.
 
 ### When a command fails
 
