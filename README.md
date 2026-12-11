@@ -31,7 +31,7 @@ The `optima` command turns a file of your tasks into a benchmark, runs the model
 curl -fsSL https://raw.githubusercontent.com/ArtificialAnalysis/optima/main/install-cli.sh | sh
 ```
 
-The script downloads the CLI for macOS on Apple silicon, or for Linux on x86-64 or Arm, and checks it against the release's checksum. It installs `optima` in `~/.local/bin`, or in `$OPTIMA_INSTALL_DIR` if you set it. To update the CLI, run the same command again.
+The script downloads the CLI for macOS on Apple silicon, or for Linux on x86-64 or Arm, and checks it against the release's checksum. It installs `optima` in `~/.local/bin`, or in `$OPTIMA_INSTALL_DIR` if you set it. To update the CLI, run the same command again. The CLI checks once a day for a newer version and offers to update. Set `OPTIMA_NO_UPDATE_CHECK=1` to turn that off.
 
 Artificial Analysis turns the CLI on for each organization.
 
@@ -125,16 +125,15 @@ Saved 5a1c09d2 in Acme Inc · Support triage · 40 tasks · Rubric
 ```
 $ optima copy 3b9e01c2
 Copied 3b9e01c2 to draft 7d2e4f10 in Acme Inc · Support triage (fork) · 40 tasks · Rubric
-The copy has its own id and no runs. 3b9e01c2 keeps its runs and results.
 
 $ optima edit 7d2e4f10 --name "Support triage v2" --unshare
 Updated 7d2e4f10 in Acme Inc · Support triage v2 · Not shared with the organization
 
 $ optima delete 77a0d5f1
 Acme Inc · Contract review · 25 tasks · 2 runs
-Contract review, its 2 runs and their results will no longer be available, and you cannot undo the delete.
+Deletes Contract review, its 2 runs and their results · cannot be undone
 Delete Contract review? [y/N] y
-Deleted Contract review.
+Deleted Contract review
 ```
 
 - To change a saved benchmark's tasks, copy it into a draft, import into the copy, and save the copy.
