@@ -33,6 +33,14 @@ curl -fsSL https://raw.githubusercontent.com/ArtificialAnalysis/optima/main/inst
 
 The script downloads the CLI for macOS on Apple silicon, or for Linux on x86-64 or Arm, and checks it against the release's checksum. It installs `optima` in `~/.local/bin`, or in `$OPTIMA_INSTALL_DIR` if you set it. To update the CLI, run the same command again. The CLI checks once a day for a newer version and offers to update. Set `OPTIMA_NO_UPDATE_CHECK=1` to turn that off.
 
+On 64-bit Windows, including Windows on Arm, run this in PowerShell:
+
+```powershell
+irm https://raw.githubusercontent.com/ArtificialAnalysis/optima/main/install-cli.ps1 | iex
+```
+
+It installs `optima.exe` in `%USERPROFILE%\.local\bin`, or in `$env:OPTIMA_INSTALL_DIR` if you set it. If that folder isn't on your PATH, it prints the command that adds it.
+
 Artificial Analysis turns the CLI on for each organization.
 
 ### Shell completions
