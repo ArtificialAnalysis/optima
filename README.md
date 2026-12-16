@@ -39,7 +39,7 @@ On 64-bit Windows, including Windows on Arm, run this in PowerShell:
 irm https://raw.githubusercontent.com/ArtificialAnalysis/optima/main/install-cli.ps1 | iex
 ```
 
-It installs `optima.exe` in `%USERPROFILE%\.local\bin`, or in `$env:OPTIMA_INSTALL_DIR` if you set it. If that folder isn't on your PATH, it prints the command that adds it.
+It installs `optima.exe` in `%USERPROFILE%\.local\bin`, or in `$env:OPTIMA_INSTALL_DIR` if you set it. It adds that folder to your PATH for the current session and future sessions if needed.
 
 Artificial Analysis turns the CLI on for each organization.
 

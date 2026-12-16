@@ -35,7 +35,7 @@
     try { $version = & $exe --version } catch { $version = $null }
     if ($LASTEXITCODE -ne 0 -or -not $version) { Fail "$asset does not run on this computer." }
 
-    try { New-Item -ItemType Directory -Force -Path $installDir | Out-Null } catch { Fail "cannot write to $installDir." }
+    try { $installDir = (New-Item -ItemType Directory -Force -Path $installDir).FullName } catch { Fail "cannot write to $installDir." }
     $target = Join-Path $installDir 'optima.exe'
     $new = Join-Path $installDir '.optima.new.exe'
     $old = Join-Path $installDir ".optima.old-$PID.exe"
@@ -55,15 +55,34 @@
   }
 
   Write-Host "Installed $version to $target"
-  $login = 'optima login'
-  $onPath = ($env:Path -split ';' | ForEach-Object { $_.TrimEnd('\') }) -contains $installDir.TrimEnd('\')
-  if (-not $onPath) {
-    $login = "& '$($target.Replace("'", "''"))' login"
-    $quoted = $installDir.Replace("'", "''")
-    Write-Host ''
-    Write-Host "$installDir is not on your PATH. To add it, run this, then open a new terminal:"
-    Write-Host "  [Environment]::SetEnvironmentVariable('Path', '$quoted;' + [Environment]::GetEnvironmentVariable('Path', 'User'), 'User')"
+  function OnPath([string]$path) {
+    ($path -split ';' | ForEach-Object { $_.Trim().Trim('"').TrimEnd('\') }) -contains $installDir.TrimEnd('\')
+  }
+  if ($installDir.Contains(';')) {
+    Write-Warning "Cannot add $installDir to PATH because it contains a semicolon."
+    Write-Host "Then sign in: & '$($target.Replace("'", "''"))' login"
+    return
+  }
+  if (-not (OnPath $env:Path)) {
+    $env:Path = if ($env:Path) { "$installDir;$env:Path" } else { $installDir }
+  }
+  try {
+    $userPath = [Environment]::GetEnvironmentVariable('Path', 'User')
+    $machinePath = [Environment]::GetEnvironmentVariable('Path', 'Machine')
+    if (-not (OnPath "$machinePath;$userPath")) {
+      $key = Get-Item HKCU:\Environment
+      $rawPath = $key.GetValue('Path', '', 'DoNotExpandEnvironmentNames')
+      $expand = $rawPath -and $key.GetValueKind('Path') -eq 'ExpandString'
+      $updated = if ($userPath) { "$installDir;$userPath" } else { $installDir }
+      [Environment]::SetEnvironmentVariable('Path', $updated, 'User')
+      if ($expand) {
+        Set-ItemProperty HKCU:\Environment -Name Path -Value "$installDir;$rawPath" -Type ExpandString
+      }
+      Write-Host "Added $installDir to your PATH."
+    }
+  } catch {
+    Write-Warning "Could not update your user PATH. $installDir is on PATH for this session."
   }
   Write-Host ''
-  Write-Host "Then sign in: $login"
+  Write-Host 'Then sign in: optima login'
 }
