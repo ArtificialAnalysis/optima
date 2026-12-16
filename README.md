@@ -1,25 +1,6 @@
-# Optima skills
+# Optima
 
-Agent skills for building custom benchmarks on the [Artificial Analysis Eval
-Platform](https://artificialanalysis.ai/optima).
-
-## Install
-
-```sh
-curl -fsSL https://raw.githubusercontent.com/ArtificialAnalysis/optima/main/install.sh | sh
-```
-
-Installs into `~/.claude/skills/` and `~/.codex/skills/` — whichever exist,
-Claude Code by default. Running `./install.sh` from a clone installs the
-local copy instead of downloading.
-
-Then ask your agent to "make an eval" and it will pick the skill up.
-
-## Skills
-
-| Skill | What it does |
-| --- | --- |
-| [`optima-eval-prep`](skills/optima-eval-prep/SKILL.md) | Turns the user's own work — a repo, a folder of documents or tickets, or the current conversation — into a staged source bundle: real task instances, ground-truth notes with evidence, and the documents behind them, packaged as a ZIP for the platform's **Describe your use case** screen. The platform's build agent designs the benchmark from it. |
+[Optima](https://artificialanalysis.ai/optima) by Artificial Analysis builds a benchmark from your own tasks and runs the models you pick on it. This repository has the installers for the Optima CLI, and agent skills that prepare a benchmark from your own work.
 
 ## Optima CLI
 
@@ -40,8 +21,6 @@ irm https://raw.githubusercontent.com/ArtificialAnalysis/optima/main/install-cli
 ```
 
 It installs `optima.exe` in `%USERPROFILE%\.local\bin`, or in `$env:OPTIMA_INSTALL_DIR` if you set it. If that folder isn't on your PATH, it prints the command that adds it.
-
-Artificial Analysis turns the CLI on for each organization.
 
 ### Shell completions
 
@@ -129,7 +108,7 @@ Saved 5a1c09d2 in Acme Inc · Support triage · 40 tasks · Rubric
 - `import` takes a file or a folder. When the draft already has tasks, add `--append` to keep them, or `--replace` to replace them.
 - You can launch only a saved benchmark, and you cannot change a saved benchmark's tasks, type or grading.
 - `optima benchmarks <benchmark>` prints a benchmark's description and all of its tasks in full.
-- `optima dry-run <benchmark> --model <model>` runs 1 to 4 tasks of a draft or a saved benchmark, so you can read the answers before a full launch. It runs row 1 unless you pick rows with `--row`, numbered as `optima benchmarks <benchmark>` prints them. It works on Q&A, document input, interaction and agentic benchmarks with rubric grading, and only for the benchmark's creator. It asks before it spends credit, as `launch` does. Once it ends, `optima results <id> --responses` prints its answers. Use the full id that `dry-run` prints, because a short id doesn't find a dry run. A dry run never counts toward the benchmark's results. Artificial Analysis turns dry runs on for each organization.
+- `optima dry-run <benchmark> --model <model>` runs 1 to 4 tasks of a draft or a saved benchmark, so you can read the answers before a full launch. It runs row 1 unless you pick rows with `--row`, numbered as `optima benchmarks <benchmark>` prints them. It works on Q&A, document input, interaction and agentic benchmarks with rubric grading, and only for the benchmark's creator. It asks before it spends credit, as `launch` does. Once it ends, `optima results <id> --responses` prints its answers. Use the full id that `dry-run` prints, because a short id doesn't find a dry run. A dry run never counts toward the benchmark's results.
 
 ### Change or delete a benchmark
 
@@ -158,3 +137,25 @@ Every command takes `--json`, and then prints one JSON object on stdout. With `-
 ### When a command fails
 
 When a command fails because of an unexpected error, or because it could not finish its request to Optima, its last line is `Request ID: <id>`. Send that ID to your usual contact at Artificial Analysis, so they can find what the command sent.
+
+## Optima skills
+
+Agent skills for building custom benchmarks on Optima.
+
+### Install the skills
+
+```sh
+curl -fsSL https://raw.githubusercontent.com/ArtificialAnalysis/optima/main/install.sh | sh
+```
+
+Installs into `~/.claude/skills/` and `~/.codex/skills/` — whichever exist,
+Claude Code by default. Running `./install.sh` from a clone installs the
+local copy instead of downloading.
+
+Then ask your agent to "make an eval" and it will pick the skill up.
+
+### Skills
+
+| Skill | What it does |
+| --- | --- |
+| [`optima-eval-prep`](skills/optima-eval-prep/SKILL.md) | Turns the user's own work — a repo, a folder of documents or tickets, or the current conversation — into a staged source bundle: real task instances, ground-truth notes with evidence, and the documents behind them, packaged as a ZIP for the platform's **Describe your use case** screen. The platform's build agent designs the benchmark from it. |
