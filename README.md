@@ -64,7 +64,7 @@ In the browser, pick an organization and click Allow. If no browser can open, fo
 ### Run a benchmark
 
 ```
-$ optima create tickets.csv --name "Support triage"
+$ optima create tickets.csv --name "Support triage" --save
 Created 3b9e01c2 in Acme Inc · Support triage · 40 tasks · Rubric
 Columns: Question → Prompt · Expected → Known answer · Notes not used
 First task:
@@ -72,8 +72,12 @@ First task:
   Known answer  Offer a replacement and a prepaid return label.
 
 $ optima launch 3b9e01c2 --model claude-opus-5-5 --model gemini-3-8-flash:high
-Acme Inc · Support triage · 40 tasks · Rubric · 2 models
+Acme Inc · Support triage · 40 tasks · Rubric · 2 models · 1 repeat
 Available credit $85.00
+
+  Model                  Generation  Grading  Total
+  gemini-3-8-flash:high       $7.30    $0.75  $8.05
+  claude-opus-5-5             $3.60    $0.75  $4.35
 
   Generation          $10.90
   Grading              $1.50
@@ -81,9 +85,8 @@ Available credit $85.00
 
 Launch run for $12.40? [y/N] y
 Run 8f2c1a0e launched · $12.40 held
-Follow it in the web app:
-https://artificialanalysis.ai/orgs/acme/optima/benchmarks/3b9e01c2-…/runs/8f2c1a0e-…
-Follow it: optima watch 8f2c1a0e-4b7d-4e21-9c3a-5d6e7f8a9b0c
+Run page: https://artificialanalysis.ai/orgs/acme/optima/benchmarks/3b9e01c2-…/runs/8f2c1a0e-…
+Watch command: optima watch 8f2c1a0e-4b7d-4e21-9c3a-5d6e7f8a9b0c
 
 $ optima watch 8f2c1a0e
 Acme Inc · Support triage · run 8f2c1a0e · Complete · 40 tasks · Rubric
@@ -97,7 +100,7 @@ Used $11.95
 https://artificialanalysis.ai/orgs/acme/optima/benchmarks/3b9e01c2-…/results/8f2c1a0e-…
 ```
 
-- The file is a `.csv`, `.tsv`, `.json`, `.jsonl`, `.xlsx` or `.xlsm`. Each row needs a prompt, plus a known answer or answer criteria. Making a benchmark costs nothing.
+- The file is a `.csv`, `.tsv`, `.json`, `.jsonl`, `.xlsx` or `.xlsm`. Each row needs a prompt, plus a known answer or answer criteria. Making a benchmark costs nothing. Without `--save`, `create` leaves a draft, which `optima save` saves once you've checked it.
 - `optima models` lists the models you can pick and their effort levels. `gemini-3-8-flash:high` runs that model at high effort.
 - A run spends your organization's credit, which you add in the web app. A launch sets the estimated total aside as a hold, and the run never spends more than the hold. If a run reaches its hold, Optima stops it and grades the answers that it has. When the run ends, Optima charges what it used and returns the rest.
 - `--max-amount 20.00` on `launch` or `dry-run` agrees to any estimated total up to $20.00, so the command doesn't ask. The hold is still the estimate, never the ceiling, and an estimate over the ceiling starts nothing.
@@ -115,12 +118,12 @@ https://artificialanalysis.ai/orgs/acme/optima/benchmarks/3b9e01c2-…/results/8
 ```
 $ optima create --name "Support triage"
 Created draft 5a1c09d2 in Acme Inc · Support triage · 0 tasks · Rubric
-Add tasks: optima import 5a1c09d2 <file>
+Import command: optima import 5a1c09d2 <file>
 
 $ optima import 5a1c09d2 tickets.csv
 Imported 40 tasks into draft 5a1c09d2 · Support triage
 Columns: Question → Prompt · Expected → Known answer · Notes not used
-Save it: optima save 5a1c09d2
+Save command: optima save 5a1c09d2
 
 $ optima save 5a1c09d2
 Saved 5a1c09d2 in Acme Inc · Support triage · 40 tasks · Rubric
