@@ -1,0 +1,128 @@
+.scroll {
+  overflow-x: auto;
+}
+
+@media (min-width: 768px) {
+  .scroll {
+    overflow-x: visible;
+  }
+}
+
+.table {
+  width: 100%;
+  border-collapse: separate;
+  border-spacing: 0;
+  font-size: 0.8125rem;
+  line-height: 1.125rem;
+  color: var(--ds-fg-default);
+}
+
+.th {
+  position: sticky;
+  top: 0;
+  z-index: var(--ds-z-sticky);
+  padding: 0.5rem;
+  border-bottom: 1px solid var(--ds-border-default);
+  background-color: var(--ds-bg-canvas);
+  text-align: start;
+  vertical-align: bottom;
+  white-space: nowrap;
+  font-size: 0.75rem;
+  line-height: 1rem;
+  font-weight: 500;
+  color: var(--ds-fg-muted);
+}
+
+.end {
+  text-align: end;
+}
+
+.sort {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.125rem;
+  border-radius: var(--ds-radius-xs);
+  color: inherit;
+  font: inherit;
+}
+
+.sort:hover,
+[aria-sort='ascending'] > .sort,
+[aria-sort='descending'] > .sort {
+  color: var(--ds-fg-default);
+}
+
+.sort:focus-visible,
+.count:focus-visible {
+  outline: 2px solid var(--ds-focus-ring);
+  outline-offset: 2px;
+}
+
+.arrow {
+  height: 0.75rem;
+  width: 0.75rem;
+  flex-shrink: 0;
+}
+
+.idle {
+  visibility: hidden;
+}
+
+.summary {
+  display: block;
+  font-weight: 400;
+  color: var(--ds-fg-muted);
+}
+
+.count {
+  border-radius: var(--ds-radius-xs);
+  font: inherit;
+  color: var(--ds-status-warning-fg);
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+
+.row {
+  scroll-margin-top: 3.5rem;
+}
+
+.row > td {
+  padding: 0.5rem;
+  border-bottom: 1px solid var(--ds-border-subtle);
+  transition: background-color var(--ds-duration-fast) var(--ds-ease-out);
+}
+
+.row:last-child > td {
+  border-bottom-width: 0;
+}
+
+.row:hover > td {
+  background-color: var(--ds-bg-hover);
+  transition-duration: var(--ds-duration-instant);
+}
+
+.row:focus-visible {
+  outline: 2px solid var(--ds-focus-ring);
+  outline-offset: -2px;
+}
+
+.num {
+  text-align: end;
+  white-space: nowrap;
+  font-variant-numeric: lining-nums tabular-nums;
+}
+
+.primary {
+  font-weight: 500;
+}
+
+.muted {
+  color: var(--ds-fg-muted);
+}
+
+.note {
+  display: block;
+  font-size: 0.6875rem;
+  line-height: 0.875rem;
+  color: var(--ds-fg-muted);
+}

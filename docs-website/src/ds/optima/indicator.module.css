@@ -1,0 +1,46 @@
+.bar {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  width: 1px;
+  height: 2px;
+  background-color: var(--ds-gray-12);
+  transform-origin: 0 0;
+  pointer-events: none;
+}
+
+.bar[data-ready] {
+  transition:
+    translate var(--ds-duration-base) var(--ds-ease-out),
+    scale var(--ds-duration-base) var(--ds-ease-out);
+}
+
+.bar[data-hidden],
+.bar:not([data-ready]) {
+  opacity: 0;
+}
+
+.bar[data-ready] ~ [data-open] {
+  border-bottom-color: transparent;
+}
+
+.bar[data-ready] ~ [role='tab'] {
+  box-shadow: none;
+}
+
+[data-kbd] > .bar[data-ready] {
+  transition: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .bar[data-ready] {
+    transition: none;
+  }
+}
+
+@media (forced-colors: active) {
+  .bar {
+    background-color: Highlight;
+    forced-color-adjust: none;
+  }
+}

@@ -1,0 +1,449 @@
+html :where(.ds-type-title-28) {
+  font-family: var(--ds-font-serif);
+  font-size: 1.75rem;
+  line-height: 2rem;
+  font-weight: 500;
+}
+
+html :where(.ds-type-heading-18) {
+  font-family: var(--ds-font-sans);
+  font-size: 1.125rem;
+  line-height: 1.5rem;
+  font-weight: 500;
+}
+
+html :where(.ds-type-body-14) {
+  font-family: var(--ds-font-sans);
+  font-size: 0.875rem;
+  line-height: 1.25rem;
+  font-weight: 400;
+}
+
+html :where(.ds-type-ui-13) {
+  font-family: var(--ds-font-sans);
+  font-size: 0.8125rem;
+  line-height: 1.125rem;
+}
+
+html :where(.ds-type-label-12) {
+  font-family: var(--ds-font-sans);
+  font-size: 0.75rem;
+  line-height: 1rem;
+  font-weight: 500;
+}
+
+html :where(.ds-type-caption-11) {
+  font-family: var(--ds-font-sans);
+  font-size: 0.6875rem;
+  line-height: 0.875rem;
+  font-weight: 400;
+}
+
+html :where(.ds-type-overline-10) {
+  font-family: var(--ds-font-sans);
+  font-size: 0.625rem;
+  line-height: 0.75rem;
+  font-weight: 500;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.ds-bg-canvas {
+  background-color: var(--ds-bg-canvas);
+}
+
+.ds-bg-subtle {
+  background-color: var(--ds-bg-subtle);
+}
+
+.ds-bg-surface {
+  background-color: var(--ds-bg-surface);
+}
+
+.ds-bg-raised {
+  background-color: var(--ds-bg-raised);
+}
+
+.ds-bg-inset {
+  background-color: var(--ds-bg-inset);
+}
+
+.ds-bg-hover {
+  background-color: var(--ds-bg-hover);
+}
+
+.ds-bg-active {
+  background-color: var(--ds-bg-active);
+}
+
+.ds-bg-selected {
+  background-color: var(--ds-bg-selected);
+}
+
+.ds-bg-positive {
+  background-color: var(--ds-status-positive-bg);
+}
+
+.ds-bg-negative {
+  background-color: var(--ds-status-negative-bg);
+}
+
+.ds-bg-warning {
+  background-color: var(--ds-status-warning-bg);
+}
+
+.ds-bg-info {
+  background-color: var(--ds-status-info-bg);
+}
+
+.ds-bg-neutral {
+  background-color: var(--ds-status-neutral-bg);
+}
+
+.ds-bg-positive-solid {
+  background-color: var(--ds-status-positive-solid);
+}
+
+.ds-bg-negative-solid {
+  background-color: var(--ds-status-negative-solid);
+}
+
+.ds-bg-warning-solid {
+  background-color: var(--ds-status-warning-solid);
+}
+
+.ds-bg-info-solid {
+  background-color: var(--ds-status-info-solid);
+}
+
+.ds-bg-neutral-solid {
+  background-color: var(--ds-status-neutral-solid);
+}
+
+.ds-bg-action-primary {
+  background-color: var(--ds-action-primary-bg);
+}
+
+.ds-bg-action-primary-hover {
+  background-color: var(--ds-action-primary-bg-hover);
+}
+
+.ds-bg-agent-tint {
+  background-color: var(--ds-agent-tint);
+}
+
+.ds-bg-agent-hatch {
+  background-color: var(--ds-agent-hatch);
+}
+
+.ds-bg-skeleton {
+  background-color: var(--ds-bg-skeleton);
+}
+
+.ds-bg-track {
+  background-color: var(--ds-bg-track);
+}
+
+.ds-text-default {
+  color: var(--ds-fg-default);
+}
+
+.ds-text-muted {
+  color: var(--ds-fg-muted);
+}
+
+.ds-text-subtle {
+  color: var(--ds-fg-subtle);
+}
+
+.ds-text-disabled {
+  color: var(--ds-fg-disabled);
+}
+
+.ds-text-accent {
+  color: var(--ds-fg-accent);
+}
+
+.ds-text-on-accent {
+  color: var(--ds-fg-on-accent);
+}
+
+.ds-text-link {
+  color: var(--ds-fg-link);
+}
+
+.ds-text-positive {
+  color: var(--ds-status-positive-fg);
+}
+
+.ds-text-negative {
+  color: var(--ds-status-negative-fg);
+}
+
+.ds-text-warning {
+  color: var(--ds-status-warning-fg);
+}
+
+.ds-text-info {
+  color: var(--ds-status-info-fg);
+}
+
+.ds-text-neutral {
+  color: var(--ds-status-neutral-fg);
+}
+
+.ds-text-action-primary {
+  color: var(--ds-action-primary-fg);
+}
+
+.ds-text-action-primary-hover {
+  color: var(--ds-action-primary-fg-hover);
+}
+
+.ds-border-subtle {
+  border-color: var(--ds-border-subtle);
+}
+
+.ds-border-default {
+  border-color: var(--ds-border-default);
+}
+
+.ds-border-strong {
+  border-color: var(--ds-border-strong);
+}
+
+.ds-border-positive {
+  border-color: var(--ds-status-positive-border);
+}
+
+.ds-border-negative {
+  border-color: var(--ds-status-negative-border);
+}
+
+.ds-border-warning {
+  border-color: var(--ds-status-warning-border);
+}
+
+.ds-border-info {
+  border-color: var(--ds-status-info-border);
+}
+
+.ds-border-neutral {
+  border-color: var(--ds-status-neutral-border);
+}
+
+.ds-border-focus {
+  border-color: var(--ds-focus-ring);
+}
+
+.ds-border-agent {
+  border-color: var(--ds-agent-rule);
+}
+
+.ds-ring-focus {
+  --tw-ring-color: var(--ds-focus-ring);
+}
+
+.ds-outline-focus {
+  outline-color: var(--ds-focus-ring);
+}
+
+.ds-rounded-xs {
+  border-radius: var(--ds-radius-xs);
+}
+
+.ds-rounded-sm {
+  border-radius: var(--ds-radius-sm);
+}
+
+.ds-rounded-md {
+  border-radius: var(--ds-radius-md);
+}
+
+.ds-rounded-lg {
+  border-radius: var(--ds-radius-lg);
+}
+
+.ds-rounded-xl {
+  border-radius: var(--ds-radius-xl);
+}
+
+.ds-rounded-full {
+  border-radius: var(--ds-radius-full);
+}
+
+.ds-shadow-raised {
+  --tw-shadow: var(--ds-shadow-raised);
+  --tw-shadow-colored: var(--ds-shadow-raised);
+  box-shadow: var(--tw-ring-offset-shadow, 0 0 #0000), var(--tw-ring-shadow, 0 0 #0000), var(--tw-shadow);
+}
+
+.ds-shadow-overlay {
+  --tw-shadow: var(--ds-shadow-overlay);
+  --tw-shadow-colored: var(--ds-shadow-overlay);
+  box-shadow: var(--tw-ring-offset-shadow, 0 0 #0000), var(--tw-ring-shadow, 0 0 #0000), var(--tw-shadow);
+}
+
+.ds-shadow-modal {
+  --tw-shadow: var(--ds-shadow-modal);
+  --tw-shadow-colored: var(--ds-shadow-modal);
+  box-shadow: var(--tw-ring-offset-shadow, 0 0 #0000), var(--tw-ring-shadow, 0 0 #0000), var(--tw-shadow);
+}
+
+.ds-z-sticky {
+  z-index: var(--ds-z-sticky);
+}
+
+.ds-z-rail {
+  z-index: var(--ds-z-rail);
+}
+
+.ds-z-overlay {
+  z-index: var(--ds-z-overlay);
+}
+
+.ds-z-modal {
+  z-index: var(--ds-z-modal);
+}
+
+.ds-z-popover {
+  z-index: var(--ds-z-popover);
+}
+
+.ds-z-toast {
+  z-index: var(--ds-z-toast);
+}
+
+.ds-z-tooltip {
+  z-index: var(--ds-z-tooltip);
+}
+
+.ds-min-h-4 {
+  min-height: 1rem;
+}
+
+.ds-min-h-5 {
+  min-height: 1.25rem;
+}
+
+.ds-min-h-6 {
+  min-height: 1.5rem;
+}
+
+.ds-min-h-8 {
+  min-height: 2rem;
+}
+
+.ds-min-h-10 {
+  min-height: 2.5rem;
+}
+
+.ds-min-h-12 {
+  min-height: 3rem;
+}
+
+.ds-min-h-notice {
+  min-height: var(--ds-notice-min-h);
+}
+
+.ds-duration-instant {
+  transition-duration: var(--ds-duration-instant);
+  animation-duration: var(--ds-duration-instant);
+}
+
+.ds-duration-micro {
+  transition-duration: var(--ds-duration-micro);
+  animation-duration: var(--ds-duration-micro);
+}
+
+.ds-duration-fast {
+  transition-duration: var(--ds-duration-fast);
+  animation-duration: var(--ds-duration-fast);
+}
+
+.ds-duration-base {
+  transition-duration: var(--ds-duration-base);
+  animation-duration: var(--ds-duration-base);
+}
+
+.ds-duration-moderate {
+  transition-duration: var(--ds-duration-moderate);
+  animation-duration: var(--ds-duration-moderate);
+}
+
+.ds-duration-slow {
+  transition-duration: var(--ds-duration-slow);
+  animation-duration: var(--ds-duration-slow);
+}
+
+.ds-duration-expressive {
+  transition-duration: var(--ds-duration-expressive);
+  animation-duration: var(--ds-duration-expressive);
+}
+
+.ds-duration-progress {
+  transition-duration: var(--ds-duration-progress);
+  animation-duration: var(--ds-duration-progress);
+}
+
+.ds-duration-flash {
+  transition-duration: var(--ds-duration-flash);
+  animation-duration: var(--ds-duration-flash);
+}
+
+.ds-ease-out {
+  transition-timing-function: var(--ds-ease-out);
+  animation-timing-function: var(--ds-ease-out);
+}
+
+.ds-ease-in-out {
+  transition-timing-function: var(--ds-ease-in-out);
+  animation-timing-function: var(--ds-ease-in-out);
+}
+
+.ds-ease-exit {
+  transition-timing-function: var(--ds-ease-exit);
+  animation-timing-function: var(--ds-ease-exit);
+}
+
+.ds-ease-expressive {
+  transition-timing-function: var(--ds-ease-expressive);
+  animation-timing-function: var(--ds-ease-expressive);
+}
+
+.ds-ease-spring {
+  transition-timing-function: var(--ds-ease-spring);
+  animation-timing-function: var(--ds-ease-spring);
+}
+
+.ds-delay-micro {
+  transition-delay: var(--ds-duration-micro);
+  animation-delay: var(--ds-duration-micro);
+}
+
+.ds-delay-fast {
+  transition-delay: var(--ds-duration-fast);
+  animation-delay: var(--ds-duration-fast);
+}
+
+.ds-delay-base {
+  transition-delay: var(--ds-duration-base);
+  animation-delay: var(--ds-duration-base);
+}
+
+.ds-delay-moderate {
+  transition-delay: var(--ds-duration-moderate);
+  animation-delay: var(--ds-duration-moderate);
+}
+
+.ds-delay-slow {
+  transition-delay: var(--ds-duration-slow);
+  animation-delay: var(--ds-duration-slow);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ds-reduce-duration-instant {
+    transition-duration: var(--ds-duration-instant);
+    animation-duration: var(--ds-duration-instant);
+  }
+}

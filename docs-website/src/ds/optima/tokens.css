@@ -1,0 +1,343 @@
+:where(:root[data-ds-root], [data-ds], .ds-toast) {
+  --ds-white: oklch(100% 0 0);
+  --ds-black: oklch(0% 0 0);
+
+  --ds-gray-1: oklch(99.11% 0 0);
+  --ds-gray-2: oklch(98.51% 0 0);
+  --ds-gray-3: oklch(97.02% 0 0);
+  --ds-gray-4: oklch(94.91% 0 0);
+  --ds-gray-5: oklch(92.8% 0 0);
+  --ds-gray-6: oklch(88.53% 0 0);
+  --ds-gray-7: oklch(79.84% 0 0);
+  --ds-gray-8: oklch(61.7% 0 0);
+  --ds-gray-9: oklch(52.08% 0 0);
+  --ds-gray-10: oklch(48.19% 0 0);
+  --ds-gray-11: oklch(42.39% 0 0);
+  --ds-gray-12: oklch(23.5% 0 0);
+  --ds-gray-a1: oklch(0% 0 0 / 0.012);
+  --ds-gray-a2: oklch(0% 0 0 / 0.02);
+  --ds-gray-a3: oklch(0% 0 0 / 0.039);
+  --ds-gray-a4: oklch(0% 0 0 / 0.045);
+  --ds-gray-a5: oklch(0% 0 0 / 0.094);
+  --ds-gray-a6: oklch(0% 0 0 / 0.149);
+  --ds-gray-a7: oklch(0% 0 0 / 0.259);
+  --ds-gray-a8: oklch(0% 0 0 / 0.451);
+  --ds-gray-a9: oklch(0% 0 0 / 0.561);
+  --ds-gray-a10: oklch(0% 0 0 / 0.631);
+  --ds-gray-a11: oklch(0% 0 0 / 0.694);
+  --ds-gray-a12: oklch(0% 0 0 / 0.882);
+
+  --ds-purple-1: oklch(99.3% 0.0036 293.77);
+  --ds-purple-2: oklch(98.2% 0.0093 293.77);
+  --ds-purple-3: oklch(96% 0.0209 293.77);
+  --ds-purple-4: oklch(93.6% 0.0338 293.77);
+  --ds-purple-5: oklch(90.8% 0.0491 293.77);
+  --ds-purple-6: oklch(87.2% 0.0694 293.77);
+  --ds-purple-7: oklch(82.2% 0.0985 293.77);
+  --ds-purple-8: oklch(75.2% 0.1413 293.77);
+  --ds-purple-9: oklch(57.56% 0.2559 293.77);
+  --ds-purple-10: oklch(53.06% 0.2559 293.77);
+  --ds-purple-11: oklch(55.2% 0.24 293.77);
+  --ds-purple-12: oklch(32% 0.132 293.77);
+
+  --ds-mint-1: oklch(99.3% 0.0095 178.08);
+  --ds-mint-2: oklch(98.2% 0.024 178.08);
+  --ds-mint-3: oklch(96% 0.0408 178.08);
+  --ds-mint-4: oklch(93.6% 0.0552 178.08);
+  --ds-mint-5: oklch(90.8% 0.0696 178.08);
+  --ds-mint-6: oklch(87.2% 0.084 178.08);
+  --ds-mint-7: oklch(82.2% 0.0984 178.08);
+  --ds-mint-8: oklch(75.2% 0.114 178.08);
+  --ds-mint-9: oklch(93.95% 0.0787 178.08);
+  --ds-mint-10: oklch(90.45% 0.0906 178.08);
+  --ds-mint-11: oklch(51.2% 0.0942 178.08);
+  --ds-mint-12: oklch(32% 0.0589 178.08);
+
+  --ds-red-1: oklch(99.3% 0.0034 25.17);
+  --ds-red-2: oklch(98.2% 0.0087 25.17);
+  --ds-red-3: oklch(96% 0.0197 25.17);
+  --ds-red-4: oklch(93.6% 0.0322 25.17);
+  --ds-red-5: oklch(90.8% 0.0474 25.17);
+  --ds-red-6: oklch(87.2% 0.0682 25.17);
+  --ds-red-7: oklch(82.2% 0.0995 25.17);
+  --ds-red-8: oklch(75.2% 0.149 25.17);
+  --ds-red-9: oklch(55.7% 0.1974 25.17);
+  --ds-red-10: oklch(51.2% 0.1974 25.17);
+  --ds-red-11: oklch(54.9% 0.2 25.17);
+  --ds-red-12: oklch(32% 0.11 25.17);
+
+  --ds-amber-1: oklch(99.3% 0.0071 84.13);
+  --ds-amber-2: oklch(98.2% 0.0183 84.13);
+  --ds-amber-3: oklch(96% 0.0411 84.13);
+  --ds-amber-4: oklch(93.6% 0.0664 84.13);
+  --ds-amber-5: oklch(90.8% 0.0965 84.13);
+  --ds-amber-6: oklch(87.2% 0.119 84.13);
+  --ds-amber-7: oklch(82.2% 0.1394 84.13);
+  --ds-amber-8: oklch(75.2% 0.1543 84.13);
+  --ds-amber-9: oklch(85.37% 0.1572 84.13);
+  --ds-amber-10: oklch(81.87% 0.168 84.13);
+  --ds-amber-11: oklch(52.7% 0.1081 84.13);
+  --ds-amber-12: oklch(32% 0.0657 84.13);
+
+  --ds-green-1: oklch(99.3% 0.0102 158.23);
+  --ds-green-2: oklch(98.2% 0.0265 158.23);
+  --ds-green-3: oklch(96% 0.0544 158.23);
+  --ds-green-4: oklch(93.6% 0.0736 158.23);
+  --ds-green-5: oklch(90.8% 0.0928 158.23);
+  --ds-green-6: oklch(87.2% 0.112 158.23);
+  --ds-green-7: oklch(82.2% 0.1312 158.23);
+  --ds-green-8: oklch(75.2% 0.152 158.23);
+  --ds-green-9: oklch(61.15% 0.1266 158.23);
+  --ds-green-10: oklch(56.65% 0.1266 158.23);
+  --ds-green-11: oklch(51% 0.1188 158.23);
+  --ds-green-12: oklch(32% 0.0746 158.23);
+
+  --ds-blue-1: oklch(99.3% 0.0034 252.19);
+  --ds-blue-2: oklch(98.2% 0.0087 252.19);
+  --ds-blue-3: oklch(96% 0.0195 252.19);
+  --ds-blue-4: oklch(93.6% 0.0315 252.19);
+  --ds-blue-5: oklch(90.8% 0.0458 252.19);
+  --ds-blue-6: oklch(87.2% 0.0646 252.19);
+  --ds-blue-7: oklch(82.2% 0.0915 252.19);
+  --ds-blue-8: oklch(75.2% 0.131 252.19);
+  --ds-blue-9: oklch(55.58% 0.1622 252.19);
+  --ds-blue-10: oklch(51.08% 0.1537 252.19);
+  --ds-blue-11: oklch(52.6% 0.1583 252.19);
+  --ds-blue-12: oklch(32% 0.0963 252.19);
+
+  --ds-bg-canvas: var(--ds-white);
+  --ds-bg-subtle: var(--ds-gray-2);
+  --ds-bg-surface: var(--ds-white);
+  --ds-bg-raised: var(--ds-white);
+  --ds-bg-inset: var(--ds-gray-3);
+  --ds-bg-hover: var(--ds-gray-a2);
+  --ds-bg-active: var(--ds-gray-a4);
+  --ds-bg-selected: var(--ds-gray-a3);
+  --ds-bg-skeleton: var(--ds-gray-a4);
+  --ds-bg-track: var(--ds-gray-a5);
+  --ds-bg-live: var(--ds-mint-8);
+  --ds-glint: oklch(65.4% 0.122 178.08);
+  --ds-glint-core: var(--ds-mint-2);
+  --ds-bg-scrim: oklch(0% 0 0 / 0.4);
+
+  --ds-fg-default: var(--ds-gray-12);
+  --ds-fg-muted: var(--ds-gray-9);
+  --ds-fg-subtle: var(--ds-gray-8);
+  --ds-fg-disabled: var(--ds-gray-7);
+  --ds-fg-accent: var(--ds-purple-11);
+  --ds-fg-on-accent: var(--ds-white);
+  --ds-fg-link: var(--ds-gray-12);
+
+  --ds-border-subtle: var(--ds-gray-5);
+  --ds-border-default: var(--ds-gray-6);
+  --ds-border-strong: var(--ds-gray-8);
+  --ds-focus-ring: var(--ds-gray-12);
+
+  --ds-action-primary-bg: var(--ds-mint-9);
+  --ds-action-primary-bg-hover: var(--ds-mint-10);
+  --ds-action-primary-fg: var(--ds-black);
+  --ds-action-primary-fg-hover: var(--ds-black);
+  --ds-action-tint-bg: var(--ds-mint-3);
+  --ds-action-tint-bg-hover: var(--ds-mint-4);
+  --ds-action-tint-fg: var(--ds-mint-12);
+  --ds-action-tint-border: var(--ds-mint-7);
+
+  --ds-agent-tint: var(--ds-purple-2);
+  --ds-agent-hatch: var(--ds-purple-4);
+  --ds-agent-rule: var(--ds-purple-9);
+
+  --ds-status-positive-bg: var(--ds-green-3);
+  --ds-status-positive-border: var(--ds-green-6);
+  --ds-status-positive-fg: var(--ds-green-11);
+  --ds-status-positive-solid: var(--ds-green-9);
+  --ds-status-negative-bg: var(--ds-red-3);
+  --ds-status-negative-border: var(--ds-red-6);
+  --ds-status-negative-fg: var(--ds-red-11);
+  --ds-status-negative-solid: var(--ds-red-9);
+  --ds-status-warning-bg: var(--ds-amber-3);
+  --ds-status-warning-border: var(--ds-amber-6);
+  --ds-status-warning-fg: var(--ds-amber-11);
+  --ds-status-warning-solid: var(--ds-amber-11);
+  --ds-status-info-bg: var(--ds-blue-3);
+  --ds-status-info-border: var(--ds-blue-6);
+  --ds-status-info-fg: var(--ds-blue-11);
+  --ds-status-info-solid: var(--ds-blue-9);
+  --ds-status-neutral-bg: var(--ds-gray-3);
+  --ds-status-neutral-border: var(--ds-gray-6);
+  --ds-status-neutral-fg: var(--ds-gray-11);
+  --ds-status-neutral-solid: var(--ds-gray-9);
+
+  --ds-viz-cat-1: #8842fd;
+  --ds-viz-cat-2: #007f73;
+  --ds-viz-cat-3: #db4a00;
+  --ds-viz-cat-4: #3667d6;
+  --ds-viz-cat-5: #b03a96;
+  --ds-viz-cat-6: #8c5a00;
+  --ds-viz-cat-7: #262626;
+  --ds-viz-cat-8: #8a8a8a;
+  --ds-viz-seq-purple-1: #eae6ff;
+  --ds-viz-seq-purple-2: #d6ccff;
+  --ds-viz-seq-purple-3: #beacff;
+  --ds-viz-seq-purple-4: #a685ff;
+  --ds-viz-seq-purple-5: #8e51ff;
+  --ds-viz-seq-purple-6: #6b29cf;
+  --ds-viz-seq-purple-7: #420d87;
+  --ds-viz-seq-teal-1: #d6f0e9;
+  --ds-viz-seq-teal-2: #b0e0d4;
+  --ds-viz-seq-teal-3: #7fccbb;
+  --ds-viz-seq-teal-4: #43b49e;
+  --ds-viz-seq-teal-5: #009580;
+  --ds-viz-seq-teal-6: #006d5e;
+  --ds-viz-seq-teal-7: #004238;
+  --ds-viz-div-1: #420d87;
+  --ds-viz-div-2: #8e51ff;
+  --ds-viz-div-3: #beacff;
+  --ds-viz-div-4: #eae6ff;
+  --ds-viz-div-5: #f5f5f5;
+  --ds-viz-div-6: #d6f0e9;
+  --ds-viz-div-7: #7fccbb;
+  --ds-viz-div-8: #009580;
+  --ds-viz-div-9: #004238;
+  --ds-viz-context: #d9d9d9;
+  --ds-viz-highlight: #8842fd;
+  --ds-viz-grid: #eeeeee;
+  --ds-viz-axis: #696969;
+  --ds-viz-ci: rgb(136 66 253 / 0.18);
+
+  --ds-font-sans: var(--font-sans), ui-sans-serif, system-ui, sans-serif;
+  --ds-font-serif: var(--font-serif), Georgia, Cambria, serif;
+  --ds-font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, 'Liberation Mono', 'Courier New', monospace;
+
+  --ds-control-h-sm: 28px;
+  --ds-control-h-md: 32px;
+  --ds-control-h-lg: 36px;
+  --ds-row-h: 36px;
+  --ds-cell-px: 12px;
+  --ds-notice-min-h: 2.75rem;
+  --ds-dialog-max-h: calc(100dvh - 2rem);
+
+  --ds-radius-xs: 3px;
+  --ds-radius-sm: 6px;
+  --ds-radius-md: 8px;
+  --ds-radius-lg: 10px;
+  --ds-radius-xl: 12px;
+  --ds-radius-full: 9999px;
+
+  --ds-shadow-raised: 0 1px 2px 0 oklch(0% 0 0 / 0.06);
+  --ds-shadow-overlay: 0 8px 24px -6px oklch(0% 0 0 / 0.14), 0 2px 6px -2px oklch(0% 0 0 / 0.08);
+  --ds-shadow-modal: 0 24px 64px -12px oklch(0% 0 0 / 0.22), 0 6px 16px -6px oklch(0% 0 0 / 0.1);
+
+  --ds-z-sticky: 10;
+  --ds-z-rail: 20;
+  --ds-z-overlay: 40;
+  --ds-z-modal: 50;
+  --ds-z-popover: 60;
+  --ds-z-toast: 70;
+  --ds-z-tooltip: 80;
+
+  --ds-duration-instant: 0ms;
+  --ds-duration-micro: 100ms;
+  --ds-duration-fast: 150ms;
+  --ds-duration-base: 200ms;
+  --ds-duration-moderate: 250ms;
+  --ds-duration-slow: 300ms;
+  --ds-duration-expressive: 450ms;
+  --ds-duration-progress: 600ms;
+  --ds-duration-flash: 1500ms;
+  --ds-duration-linger: 1000ms;
+  --ds-duration-spin: 1000ms;
+  --ds-ease-out: cubic-bezier(0.23, 1, 0.32, 1);
+  --ds-ease-in-out: cubic-bezier(0.2, 0, 0, 1);
+  --ds-ease-exit: cubic-bezier(0.3, 0, 1, 1);
+  --ds-ease-expressive: cubic-bezier(0.16, 1, 0.3, 1);
+  --ds-ease-linear: linear;
+  --ds-ease-flash: var(--ds-ease-in-out);
+  --ds-ease-spring: linear(
+    0,
+    0.02,
+    0.071,
+    0.143,
+    0.228,
+    0.319,
+    0.411,
+    0.5,
+    0.584,
+    0.661,
+    0.73,
+    0.79,
+    0.842,
+    0.886,
+    0.923,
+    0.952,
+    0.975,
+    0.993,
+    1.007,
+    1.016,
+    1.023,
+    1.026,
+    1.028,
+    1.028,
+    1.027,
+    1.026,
+    1.024,
+    1.021,
+    1.018,
+    1.016,
+    1.013,
+    1.011,
+    1.009,
+    1.007,
+    1.005,
+    1.004,
+    1
+  );
+  --ds-scale-press: 0.97;
+  --ds-scale-pop: 0.96;
+  --ds-scale-dialog: 0.98;
+  --ds-shift: 4px;
+  --ds-shift-step: 8px;
+  --ds-delay-reveal: 60ms;
+  --ds-delay-indicator: 400ms;
+  --ds-min-indicator: 300ms;
+  --ds-delay-tooltip: 400ms;
+  --ds-skip-tooltip: 300ms;
+  --ds-stagger: 20ms;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :where(:root[data-ds-root], [data-ds], .ds-toast) {
+    --ds-scale-press: 1;
+    --ds-scale-pop: 1;
+    --ds-scale-dialog: 1;
+    --ds-shift: 0px;
+    --ds-shift-step: 0px;
+    --ds-ease-spring: var(--ds-ease-out);
+    --ds-ease-flash: steps(1, end);
+    --ds-duration-fast: 120ms;
+    --ds-duration-base: 120ms;
+    --ds-duration-moderate: 120ms;
+    --ds-duration-slow: 120ms;
+    --ds-duration-expressive: 120ms;
+    --ds-stagger: 0ms;
+    --ds-delay-reveal: 0ms;
+  }
+
+  :where([data-ds], [data-ds] *) {
+    --tw-enter-scale: 1 !important;
+    --tw-exit-scale: 1 !important;
+    --tw-enter-translate-x: 0 !important;
+    --tw-enter-translate-y: 0 !important;
+    --tw-exit-translate-x: 0 !important;
+    --tw-exit-translate-y: 0 !important;
+    --tw-enter-rotate: 0 !important;
+    --tw-exit-rotate: 0 !important;
+  }
+}
+
+:where([data-ds][data-ds-density='compact']) {
+  --ds-control-h-sm: 24px;
+  --ds-control-h-md: 28px;
+  --ds-control-h-lg: 32px;
+  --ds-row-h: 32px;
+  --ds-cell-px: 8px;
+}
