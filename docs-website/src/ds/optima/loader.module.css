@@ -1,0 +1,79 @@
+.loader,
+.accent {
+  color: var(--ds-fg-accent);
+}
+
+.loader {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.125rem;
+}
+
+.square {
+  background-color: currentColor;
+  opacity: 0.2;
+  animation: step calc(var(--ds-duration-slow) * 3) steps(1, end) infinite;
+}
+
+.sm {
+  height: 0.25rem;
+  width: 0.25rem;
+}
+
+.md {
+  height: 0.5rem;
+  width: 0.5rem;
+}
+
+.ring {
+  flex-shrink: 0;
+  animation: spin var(--ds-duration-spin) var(--ds-ease-linear) infinite;
+}
+
+.ringXs {
+  height: 0.75rem;
+  width: 0.75rem;
+}
+
+.ringSm {
+  height: 0.875rem;
+  width: 0.875rem;
+}
+
+.ringMd {
+  height: 1rem;
+  width: 1rem;
+}
+
+.ringLg {
+  height: 1.25rem;
+  width: 1.25rem;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .square {
+    animation: none;
+    opacity: 0.5;
+  }
+
+  .ring {
+    animation: none;
+  }
+}
+
+@keyframes step {
+  0% {
+    opacity: 1;
+  }
+
+  33.333%,
+  100% {
+    opacity: 0.2;
+  }
+}
+
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
