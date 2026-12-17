@@ -2,44 +2,9 @@
 @tailwind components;
 @tailwind utilities;
 
-@font-face {
-  font-family: 'Suisse Intl';
-  src: url('https://artificialanalysis.ai/fonts/SuisseIntl/SuisseIntl-Light.woff2') format('woff2');
-  font-weight: 300;
-  font-display: swap;
-}
-
-@font-face {
-  font-family: 'Suisse Intl';
-  src: url('https://artificialanalysis.ai/fonts/SuisseIntl/SuisseIntl-Regular.woff2') format('woff2');
-  font-weight: 400;
-  font-display: swap;
-}
-
-@font-face {
-  font-family: 'Suisse Intl';
-  src: url('https://artificialanalysis.ai/fonts/SuisseIntl/SuisseIntl-Medium.woff2') format('woff2');
-  font-weight: 500;
-  font-display: swap;
-}
-
-@font-face {
-  font-family: 'Victor Serif';
-  src: url('https://artificialanalysis.ai/fonts/VictorSerifBasic/VictorSerifBasic-Medium.woff2') format('woff2');
-  font-weight: 500;
-  font-display: swap;
-}
-
-@font-face {
-  font-family: 'Victor Serif';
-  src: url('https://artificialanalysis.ai/fonts/VictorSerifBasic/VictorSerifBasic-Semibold.woff2') format('woff2');
-  font-weight: 600;
-  font-display: swap;
-}
-
 :root {
-  --font-sans: 'Suisse Intl';
-  --font-serif: 'Victor Serif';
+  --font-sans: ui-sans-serif, system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --font-serif: ui-serif, Georgia, Cambria, 'Times New Roman', serif;
 }
 
 body {

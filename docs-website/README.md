@@ -27,7 +27,7 @@ pnpm ts-check
 
 ## Where the code comes from
 
-`src/components/CliDocs.tsx` is the page. `src/ds/optima/` is a copy of the parts of Optima's design system that the page uses. The fonts load from artificialanalysis.ai, so no font files live in this repo.
+`src/components/CliDocs.tsx` is the page. `src/ds/optima/` is a copy of the parts of Optima's design system that the page uses.
 
 ## Deploy with Vercel
 
